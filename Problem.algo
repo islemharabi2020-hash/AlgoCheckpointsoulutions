@@ -1,0 +1,53 @@
+ALGORITHM sum_of_distinct_elements
+VAR
+    set1, set2 : array of integers = 0 ;
+    n1, n2 : integer = 0 ;
+    i, j : integer = 0 ;
+    sum : integer = 0 ;
+    found : boolean
+
+BEGIN
+    // Lire la taille du premier tableau
+    READ n1
+    // Lire la taille du deuxième tableau
+    READ n2
+
+    // Lire les valeurs du premier tableau
+    FOR i FROM 0 TO n1-1 DO
+        READ set1[i]
+    END FOR
+
+    // Lire les valeurs du deuxième tableau
+    FOR i FROM 0 TO n2-1 DO
+        READ set2[i]
+    END FOR
+
+    // Ajouter les éléments de set1 qui ne sont pas dans set2
+    FOR i FROM 0 TO n1-1 DO
+        found := False
+        FOR j FROM 0 TO n2-1 DO
+            IF set1[i] = set2[j] THEN
+                found := True
+            END IF
+        END FOR
+        IF NOT found THEN
+            sum := sum + set1[i]
+        END IF
+    END FOR
+
+    // Ajouter les éléments de set2 qui ne sont pas dans set1
+    FOR i FROM 0 TO n2-1 DO
+        found := False
+        FOR j FROM 0 TO n1-1 DO
+            IF set2[i] = set1[j] THEN
+                found := True
+            END IF
+        END FOR
+        IF NOT found THEN
+            sum := sum + set2[i]
+        END IF
+    END FOR
+
+    // Afficher le résultat final
+    WRITE "Sum of distinct elements = ", sum
+END

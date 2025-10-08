@@ -1,0 +1,36 @@
+ALGORITHM test_orthogonality_function
+VAR
+    n, size, i, j : integer = 0 ;      // n = nombre de paires de vecteurs, size = longueur des vecteurs
+    v1, v2 : array of real = 0 ;       // pour stocker les éléments des vecteurs
+    product : real = 0.0 ;             // variable pour le produit scalaire
+
+BEGIN
+    READ n                             // Lire le nombre de paires de vecteurs à tester
+
+    FOR i FROM 1 TO n DO
+        READ size                      // Lire la taille des vecteurs
+
+        // Lire les éléments du premier vecteur
+        FOR j FROM 0 TO size-1 DO
+            READ v1[j]
+        END FOR
+
+        // Lire les éléments du deuxième vecteur
+        FOR j FROM 0 TO size-1 DO
+            READ v2[j]
+        END FOR
+
+        // Calculer directement le produit scalaire (sans fonction)
+        product := 0.0
+        FOR j FROM 0 TO size-1 DO
+            product := product + (v1[j] * v2[j])
+        END FOR
+
+        // Vérifier si les vecteurs sont orthogonaux
+        IF product = 0 THEN
+            WRITE "Les vecteurs ", i, " sont orthogonaux."
+        ELSE
+            WRITE "Les vecteurs ", i, " ne sont pas orthogonaux."
+        END IF
+    END FOR
+END
